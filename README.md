@@ -65,7 +65,7 @@ The image is `nginx:alpine` serving the static files. Custom Nginx config lives 
 
 ### Option 3 — GitHub Pages
 
-Push to the `master` branch. GitHub Pages serves `index.html` from the repo root automatically.
+Push to the `main` branch. GitHub Pages serves `index.html` from the repo root automatically.
 
 ---
 
