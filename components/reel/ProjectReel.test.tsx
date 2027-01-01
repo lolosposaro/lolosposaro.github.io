@@ -41,16 +41,6 @@ it("shows a project's image and description on hover/tap of its dot, and switche
   expect(screen.queryByAltText("Parrilla")).not.toBeInTheDocument();
 });
 
-it("dims dots that don't match the active filter, without hiding them", () => {
-  const entries = [
-    makeEntry({ id: "a", title: "Parrilla", category: "proyecto", imageSrc: "/img/projects/parrilla.jpg" }),
-    makeEntry({ id: "b", title: "Homelab", category: "homelab", imageSrc: "/img/projects/homelab-diagram.svg" }),
-  ];
-  render(<ProjectReel entries={entries} dimmedId={(entry) => entry.category !== "homelab"} />);
-  expect(screen.getByTestId("reel-dot-a").firstChild).toHaveClass("opacity-20");
-  expect(screen.getByTestId("reel-dot-b").firstChild).not.toHaveClass("opacity-20");
-});
-
 it("gives each reel dot a touch target of at least 44px, not just its 12px visible dot", () => {
   const entries = [makeEntry({ id: "a", title: "Parrilla" })];
   render(<ProjectReel entries={entries} />);
@@ -63,12 +53,6 @@ it("clips and scales the active image to make room for its scroll parallax offse
   const image = screen.getByAltText("Parrilla");
   expect(image).toHaveClass("scale-110");
   expect(image.parentElement).toHaveClass("overflow-hidden");
-});
-
-it("dims the active panel too when the active project doesn't match the filter", () => {
-  const entries = [makeEntry({ id: "a", title: "Parrilla", category: "proyecto" })];
-  render(<ProjectReel entries={entries} dimmedId={(entry) => entry.category !== "homelab"} />);
-  expect(screen.getByTestId("reel-panel-a")).toHaveClass("opacity-30");
 });
 
 it("also switches on click (mobile equivalent)", () => {

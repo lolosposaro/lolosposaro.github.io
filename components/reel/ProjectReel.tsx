@@ -10,13 +10,7 @@ const DOT_CLASS_BY_CATEGORY = {
   homelab: "bg-accent-homelab",
 } as const;
 
-export function ProjectReel({
-  entries,
-  dimmedId,
-}: {
-  entries: TimelineEntryData[];
-  dimmedId?: (entry: TimelineEntryData) => boolean;
-}) {
+export function ProjectReel({ entries }: { entries: TimelineEntryData[] }) {
   const [activeId, setActiveId] = useState(
     () => entries.find((entry) => !entry.bullets.some((bullet) => bullet.startsWith("TODO")))?.id ?? entries[0]?.id,
   );
@@ -45,7 +39,7 @@ export function ProjectReel({
             <span
               className={`h-3 w-3 rounded-full transition-transform ${DOT_CLASS_BY_CATEGORY[entry.category]} ${
                 entry.id === activeId ? "scale-150" : "opacity-50"
-              } ${dimmedId?.(entry) ? "opacity-20" : ""}`}
+              }`}
             />
           </button>
         ))}
@@ -54,7 +48,7 @@ export function ProjectReel({
         <div
           ref={imageRef}
           data-testid={`reel-panel-${active.id}`}
-          className={`flex-1 transition-opacity duration-300 ${dimmedId?.(active) ? "opacity-30" : ""}`}
+          className="flex-1"
         >
           {active.imageSrc && (
             <div className="h-56 w-full overflow-hidden rounded">
