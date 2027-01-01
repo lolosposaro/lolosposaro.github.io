@@ -2,26 +2,31 @@
 
 :root {
   --background: #000000;
-  --foreground: #f5f5f5;
-  --muted: #8a8a8a;
+  --foreground: #f2f2f0;
+  --muted: #8a8678;
+  --accent-globant: #49d9c9;
+  --accent-proyecto: #e2622b;
+  --accent-homelab: #6b9b4f;
 }
 
 [data-theme="light"] {
   --background: #ffffff;
-  --foreground: #111111;
-  --muted: #6b6b6b;
+  --foreground: #14130f;
+  --muted: #6b6658;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-accent-globant: var(--accent-globant);
+  --color-accent-proyecto: var(--accent-proyecto);
+  --color-accent-homelab: var(--accent-homelab);
+  --font-sans: var(--font-display-sans);
+  --font-mono: var(--font-code-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
