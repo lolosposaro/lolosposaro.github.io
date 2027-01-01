@@ -11,6 +11,7 @@ export const timelineEntries: TimelineEntryData[] = [
   {
     id: "homelab",
     category: "homelab",
+    kind: "project",
     title: "Homelab",
     context: "Self-hosted infrastructure",
     dateStart: "present",
@@ -22,6 +23,7 @@ export const timelineEntries: TimelineEntryData[] = [
   {
     id: "rodada",
     category: "proyecto",
+    kind: "project",
     title: "Rodada — qué ponerme para salir en moto",
     context: "Personal project",
     dateStart: "2026-11",
@@ -37,6 +39,7 @@ export const timelineEntries: TimelineEntryData[] = [
   {
     id: "parrilla",
     category: "proyecto",
+    kind: "project",
     title: "Hacé tu parrilla",
     context: "Personal project",
     dateStart: "2026-11",
@@ -49,6 +52,7 @@ export const timelineEntries: TimelineEntryData[] = [
   {
     id: "british-airways",
     category: "globant",
+    kind: "career",
     title: "DevOps Engineer — Platform Team",
     context: "Globant @ British Airways",
     dateStart: "2023-10",
@@ -69,6 +73,7 @@ export const timelineEntries: TimelineEntryData[] = [
   {
     id: "laliga",
     category: "globant",
+    kind: "career",
     title: "DevOps Engineer — Integration Team",
     context: "Globant @ LaLiga",
     dateStart: "2023-03",
@@ -85,6 +90,7 @@ export const timelineEntries: TimelineEntryData[] = [
   {
     id: "aws-certification",
     category: "proyecto",
+    kind: "career",
     title: "AWS Solutions Architect Associate",
     context: "AWS Certification",
     dateStart: "2021-10",
@@ -95,6 +101,7 @@ export const timelineEntries: TimelineEntryData[] = [
   {
     id: "oportun",
     category: "globant",
+    kind: "career",
     title: "DevOps Engineer",
     context: "Globant @ Oportun",
     dateStart: "2021-09",
@@ -106,6 +113,7 @@ export const timelineEntries: TimelineEntryData[] = [
       {
         id: "oportun-data-decisions",
         category: "globant",
+        kind: "career",
         title: "DevOps Engineer — Data & Decisions",
         context: "Globant @ Oportun",
         dateStart: "2021-09",
@@ -122,6 +130,7 @@ export const timelineEntries: TimelineEntryData[] = [
       {
         id: "oportun-tools",
         category: "globant",
+        kind: "career",
         title: "DevOps Engineer — Tools Team",
         context: "Globant @ Oportun",
         dateStart: "2021-09",
@@ -138,6 +147,7 @@ export const timelineEntries: TimelineEntryData[] = [
       {
         id: "oportun-dataops",
         category: "globant",
+        kind: "career",
         title: "DevOps Engineer — DataOps Team",
         context: "Globant @ Oportun",
         dateStart: "2021-09",
@@ -150,6 +160,7 @@ export const timelineEntries: TimelineEntryData[] = [
   {
     id: "leaselock",
     category: "globant",
+    kind: "career",
     title: "DevOps Engineer",
     context: "Globant @ LeaseLock",
     dateStart: "2021-05",
@@ -165,6 +176,7 @@ export const timelineEntries: TimelineEntryData[] = [
   {
     id: "mit-cloud-devops",
     category: "proyecto",
+    kind: "career",
     title: "MIT Cloud & DevOps Certification",
     context: "MIT Cloud & DevOps Online Program",
     dateStart: "2020-06",
@@ -175,6 +187,7 @@ export const timelineEntries: TimelineEntryData[] = [
   {
     id: "millicom",
     category: "globant",
+    kind: "career",
     title: "DevOps and Cloud Support",
     context: "Globant @ Millicom",
     dateStart: "2019-12",
@@ -192,6 +205,7 @@ export const timelineEntries: TimelineEntryData[] = [
   {
     id: "rockwell",
     category: "globant",
+    kind: "career",
     title: "DevOps Engineer",
     context: "Globant @ Rockwell Automation",
     dateStart: "2019-07",

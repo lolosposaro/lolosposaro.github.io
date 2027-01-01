@@ -2,8 +2,8 @@
 
 import { useRef, useState } from "react";
 import { FilterControl } from "./FilterControl";
-import { TimelineEntry } from "./TimelineEntry";
 import { TimelineSpine } from "./TimelineSpine";
+import { ExperienceSection } from "@/components/experience/ExperienceSection";
 import { timelineEntries as defaultEntries } from "@/data/timeline";
 import type { TimelineCategory, TimelineEntryData } from "./timeline-types";
 
@@ -12,6 +12,7 @@ type Filter = TimelineCategory | "todo";
 export function Timeline({ entries = defaultEntries }: { entries?: TimelineEntryData[] }) {
   const [activeFilter, setActiveFilter] = useState<Filter>("todo");
   const containerRef = useRef<HTMLDivElement>(null);
+  const careerEntries = entries.filter((entry) => entry.kind === "career");
 
   return (
     <section className="relative">
@@ -20,13 +21,10 @@ export function Timeline({ entries = defaultEntries }: { entries?: TimelineEntry
       </div>
       <div ref={containerRef} className="relative pl-6 sm:pl-10">
         <TimelineSpine containerRef={containerRef} />
-        {entries.map((entry) => (
-          <TimelineEntry
-            key={entry.id}
-            entry={entry}
-            dimmed={activeFilter !== "todo" && entry.category !== activeFilter}
-          />
-        ))}
+        <ExperienceSection
+          entries={careerEntries}
+          dimmedId={(entry) => activeFilter !== "todo" && entry.category !== activeFilter}
+        />
       </div>
     </section>
   );

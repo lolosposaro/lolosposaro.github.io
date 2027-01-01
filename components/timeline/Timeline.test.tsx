@@ -7,6 +7,7 @@ function makeEntry(overrides: Partial<TimelineEntryData>): TimelineEntryData {
   return {
     id: "entry",
     category: "globant",
+    kind: "career",
     title: "Title",
     context: "Context",
     dateStart: "2024-01",
@@ -24,7 +25,7 @@ it("dims non-matching entries instead of removing them", () => {
   ];
   render(<Timeline entries={entries} />);
   fireEvent.click(screen.getByRole("button", { name: /globant/i }));
-  expect(screen.getByTestId("entry-a")).not.toHaveClass("opacity-30");
-  expect(screen.getByTestId("entry-b")).toHaveClass("opacity-30");
-  expect(screen.getAllByTestId(/^entry-/)).toHaveLength(2);
+  expect(screen.getByTestId("experience-a")).not.toHaveClass("opacity-30");
+  expect(screen.getByTestId("experience-b")).toHaveClass("opacity-30");
+  expect(screen.getAllByTestId(/^experience-/)).toHaveLength(2);
 });
