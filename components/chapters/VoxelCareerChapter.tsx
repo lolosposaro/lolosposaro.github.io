@@ -37,6 +37,7 @@ export function VoxelCareerChapter({ entries }: { entries: TimelineEntryData[] }
     <PinnedSteps trackRef={trackRef} stepCount={entries.length}>
       {(activeStep) => (
         <div className="flex h-full flex-col items-center justify-start gap-8 overflow-y-auto py-8">
+          <p className="label absolute top-4 left-4 text-muted">03 — Career</p>
           <div className="w-64 shrink-0">
             <VoxelBust data={bustData} rotationProgress={rotationProgress} voxelSize={0.42} />
           </div>
@@ -50,7 +51,7 @@ export function VoxelCareerChapter({ entries }: { entries: TimelineEntryData[] }
                 aria-current={i === activeStep}
                 aria-expanded={detailId === entry.id}
                 onClick={() => toggleDetail(entry.id)}
-                className={`flex min-w-0 max-w-[94%] items-center gap-2 rounded-full border px-3 py-1.5 text-left text-xs transition-all duration-200 hover:scale-105 hover:border-accent ${
+                className={`flex min-w-0 max-w-[94%] items-center gap-2 rounded-full border bg-background px-3 py-1.5 text-left text-xs shadow-sm transition-all duration-200 hover:scale-105 hover:border-accent hover:shadow-md ${
                   i === activeStep ? "scale-105 border-accent" : "border-foreground/15"
                 }`}
               >

@@ -27,7 +27,10 @@ export function PinnedSteps({
 
   return (
     <div ref={trackRef} style={{ height: `${stepCount * heightPerStepVh}vh` }}>
-      <div data-testid="pinned-steps-viewport" className="sticky top-0 h-screen overflow-hidden">
+      <div
+        data-testid="pinned-steps-viewport"
+        className="sticky top-16 h-[calc(100vh-4rem)] overflow-hidden"
+      >
         {children(activeStep)}
       </div>
     </div>

@@ -79,7 +79,8 @@ function ReelBody({
   const imageParallaxY = `${-8 + withinStep * 16}%`;
 
   return (
-    <div className="flex h-full flex-col gap-8 sm:flex-row">
+    <div className="flex h-full flex-col gap-8 overflow-y-auto pt-16 sm:flex-row">
+      <p className="label absolute top-4 left-4 text-muted">04 — Projects</p>
       <div className="flex gap-3 sm:flex-col">
         {entries.map((entry, i) => (
           <button
@@ -102,7 +103,7 @@ function ReelBody({
       {active && (
         <div data-testid={`reel-panel-${active.id}`} className="flex-1">
           {active.imageSrc && (
-            <div className="h-56 w-full overflow-hidden rounded">
+            <div className="h-56 w-full overflow-hidden rounded-xl shadow-lg">
               <motion.img
                 src={active.imageSrc}
                 alt={active.title}
