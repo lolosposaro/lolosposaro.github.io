@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  --background: #111111;
+  --foreground: #f3efe8;
+  --muted: #9c9585;
+  --accent: #3ddc97;
+  --accent-foreground: #0b0b0b;
+  --accent-globant: #2b6cb0;
+  --accent-proyecto: #e2622b;
+  --accent-homelab: #6b9b4f;
+}
+
+[data-theme="light"] {
+  --background: #f3efe8;
+  --foreground: #1c1a17;
+  --muted: #6b6658;
+  --accent: #3ddc97;
+  --accent-foreground: #0b0b0b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-globant: var(--accent-globant);
+  --color-accent-proyecto: var(--accent-proyecto);
+  --color-accent-homelab: var(--accent-homelab);
+  --font-sans: var(--font-display-sans);
+  --font-mono: var(--font-code-mono);
+  --font-brand: var(--font-brand-serif);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+.label {
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
