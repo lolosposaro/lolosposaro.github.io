@@ -55,7 +55,10 @@ export function VoxelCareerChapter({ entries }: { entries: TimelineEntryData[] }
             ))}
           </div>
           {detailEntry && (
-            <div data-testid="career-detail" className="max-w-md text-center text-sm">
+            <div
+              data-testid="career-detail"
+              className="max-h-40 max-w-md overflow-y-auto text-center text-sm"
+            >
               <p className="font-semibold">{detailEntry.context}</p>
               <ul className="mt-2 space-y-1 text-muted">
                 {detailEntry.bullets.map((bullet) => (
