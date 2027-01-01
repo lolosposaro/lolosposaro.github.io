@@ -12,7 +12,7 @@ function hasWebGL(): boolean {
   return Boolean(gl);
 }
 
-function Voxels({ data }: { data: VoxelData }) {
+function Voxels({ data, voxelSize }: { data: VoxelData; voxelSize: number }) {
   const meshRef = useRef<THREE.InstancedMesh>(null);
 
   useLayoutEffect(() => {
@@ -36,7 +36,7 @@ function Voxels({ data }: { data: VoxelData }) {
 
   return (
     <instancedMesh ref={meshRef} args={[undefined, undefined, data.count]}>
-      <boxGeometry args={[0.9, 0.9, 0.9]} />
+      <boxGeometry args={[voxelSize, voxelSize, voxelSize]} />
       <meshStandardMaterial />
     </instancedMesh>
   );
@@ -45,9 +45,11 @@ function Voxels({ data }: { data: VoxelData }) {
 export function VoxelBust({
   data,
   rotationProgress,
+  voxelSize = 0.9,
 }: {
   data: VoxelData;
   rotationProgress: number;
+  voxelSize?: number;
 }) {
   // Starts false so the server-rendered markup and the client's first
   // render match exactly (the server can't know if the client's browser
@@ -75,7 +77,7 @@ export function VoxelBust({
         <ambientLight intensity={0.6} />
         <directionalLight position={[5, 5, 5]} intensity={0.8} />
         <group rotation={[0, rotationProgress * Math.PI * 2, 0]}>
-          <Voxels data={data} />
+          <Voxels data={data} voxelSize={voxelSize} />
         </group>
       </Canvas>
     </div>

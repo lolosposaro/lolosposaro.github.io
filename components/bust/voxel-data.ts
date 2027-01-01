@@ -1,4 +1,18 @@
+import bustVoxelsJson from "@/data/bust-voxels.json";
 import type { VoxelData } from "./voxel-types";
+
+/**
+ * Loads the voxel bust data generated offline by
+ * scripts/generate-voxel-data.py from a confirmed reference photo. The
+ * source photo itself is never committed — only this derived data.
+ */
+export function loadBustVoxelData(): VoxelData {
+  return {
+    positions: new Float32Array(bustVoxelsJson.positions),
+    colors: new Float32Array(bustVoxelsJson.colors),
+    count: bustVoxelsJson.count,
+  };
+}
 
 /**
  * Procedural placeholder: a sphere carved out of a `size`^3 cube, so
