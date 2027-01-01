@@ -10,5 +10,7 @@ export type TimelineEntryData = {
   bullets: string[];
   tags: string[];
   repoUrl?: string;
+  logoSrc?: string;
+  imageSrc?: string;
   children?: TimelineEntryData[];
 };

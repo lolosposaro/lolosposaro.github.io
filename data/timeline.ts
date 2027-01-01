@@ -17,6 +17,7 @@ export const timelineEntries: TimelineEntryData[] = [
     dateEnd: "present",
     bullets: ["TODO: pending real hardware/services list from Lorenzo"],
     tags: [],
+    imageSrc: "/img/projects/homelab-diagram.svg",
   },
   {
     id: "rodada",
@@ -31,6 +32,7 @@ export const timelineEntries: TimelineEntryData[] = [
     ],
     tags: ["Three.js", "TypeScript", "Vite", "Open-Meteo", "GitHub Actions"],
     repoUrl: "https://github.com/lolosposaro/rodada",
+    imageSrc: "/img/projects/rodada.jpg",
   },
   {
     id: "parrilla",
@@ -42,6 +44,7 @@ export const timelineEntries: TimelineEntryData[] = [
     bullets: ["3D configurator for custom parrillas"],
     tags: ["3D"],
     repoUrl: "https://github.com/lolosposaro/hace-tu-parrilla",
+    imageSrc: "/img/projects/parrilla.jpg",
   },
   {
     id: "british-airways",
@@ -61,6 +64,7 @@ export const timelineEntries: TimelineEntryData[] = [
       "Backstage self-service portal (plugins + GitHub Actions)",
     ],
     tags: ["AWS", "EKS", "Helm", "Terraform", "ArgoCD", "Kong Mesh", "Datadog", "Backstage", "GitHub Actions"],
+    logoSrc: "https://www.google.com/s2/favicons?domain=britishairways.com&sz=64",
   },
   {
     id: "laliga",
@@ -76,6 +80,7 @@ export const timelineEntries: TimelineEntryData[] = [
       "Terraform templates",
     ],
     tags: ["Azure", "AKS", "Azure AD B2C", "GCP", "GKE", "Terraform"],
+    logoSrc: "https://www.google.com/s2/favicons?domain=laliga.com&sz=64",
   },
   {
     id: "aws-certification",
@@ -96,6 +101,7 @@ export const timelineEntries: TimelineEntryData[] = [
     dateEnd: "2023-03",
     bullets: [],
     tags: [],
+    logoSrc: "https://www.google.com/s2/favicons?domain=oportun.com&sz=64",
     children: [
       {
         id: "oportun-data-decisions",
@@ -154,6 +160,7 @@ export const timelineEntries: TimelineEntryData[] = [
       "Salesforce deployment tools (SFDX)",
     ],
     tags: ["CircleCI", "Jira", "Salesforce SFDX"],
+    logoSrc: "https://www.google.com/s2/favicons?domain=leaselock.com&sz=64",
   },
   {
     id: "mit-cloud-devops",
@@ -180,6 +187,7 @@ export const timelineEntries: TimelineEntryData[] = [
       "Nginx/PHP/Drupal debugging; RDS (MySQL) maintenance; CloudFront, EFS, Memcached",
     ],
     tags: ["Kubernetes", "AWS", "Prometheus", "Grafana", "Nginx", "Linkerd"],
+    logoSrc: "/img/logos/millicom.png",
   },
   {
     id: "rockwell",
@@ -194,5 +202,6 @@ export const timelineEntries: TimelineEntryData[] = [
       "DevOps tools development written in TypeScript",
     ],
     tags: ["Jenkins", "Bash", "TypeScript"],
+    logoSrc: "/img/logos/rockwell.png",
   },
 ];

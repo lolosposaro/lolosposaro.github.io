@@ -1,3 +1,7 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
 import type { TimelineEntryData } from "./timeline-types";
 
 const DOT_CLASS_BY_CATEGORY = {
@@ -20,8 +24,19 @@ export function TimelineEntry({
   dimmed: boolean;
   nested?: boolean;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "start 0.6"],
+  });
+  const revealOpacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const revealY = useTransform(scrollYProgress, [0, 1], [32, 0]);
+  const imageParallaxY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
+
   return (
-    <div
+    <motion.div
+      ref={ref}
+      style={{ opacity: revealOpacity, y: revealY }}
       data-testid={`entry-${entry.id}`}
       className={`border-t border-foreground/10 py-8 transition-opacity duration-300 ${
         dimmed ? "opacity-30" : ""
@@ -30,6 +45,10 @@ export function TimelineEntry({
       <div className="flex items-center gap-2 font-mono text-xs text-muted">
         <span className={`h-1.5 w-1.5 rounded-full ${DOT_CLASS_BY_CATEGORY[entry.category]}`} />
         {formatRange(entry.dateStart, entry.dateEnd)}
+        {entry.logoSrc && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={entry.logoSrc} alt={`${entry.title} logo`} className="h-5 w-auto" />
+        )}
       </div>
       <h3 className="mt-1 text-xl font-semibold">{entry.title}</h3>
       <p className="text-sm text-muted">{entry.context}</p>
@@ -42,6 +61,16 @@ export function TimelineEntry({
       )}
       {entry.tags.length > 0 && (
         <p className="mt-4 font-mono text-xs text-muted">{entry.tags.join(" │ ")}</p>
+      )}
+      {entry.imageSrc && (
+        <div className="mt-4 overflow-hidden rounded">
+          <motion.img
+            src={entry.imageSrc}
+            alt={entry.title}
+            style={{ y: imageParallaxY }}
+            className="h-56 w-full scale-110 object-cover"
+          />
+        </div>
       )}
       {entry.repoUrl && (
         <a
@@ -56,6 +85,6 @@ export function TimelineEntry({
       {entry.children?.map((child) => (
         <TimelineEntry key={child.id} entry={child} dimmed={dimmed} nested />
       ))}
-    </div>
+    </motion.div>
   );
 }
