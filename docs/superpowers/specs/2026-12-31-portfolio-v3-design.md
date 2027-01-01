@@ -230,3 +230,69 @@ it does not do visual/interaction checking. The agent:
   (Lorenzo's preference, not yet asked) with the four open content
   items above as the first tickets, plus implementation tickets derived
   from "what's left to the builder" once this doc is approved.
+
+## Addendum (2027-01-01): visual richness pass
+
+After seeing the v3 implementation running, Lorenzo pushed back: too
+minimal, wants it closer to santiabasolo.com's density — real images,
+company logos, and real scroll-driven motion, not the hairline/mono
+restraint the first pass took from lifeline.evilrabbit.com. This
+addendum amends (does not replace) the sections above; the spine,
+filter, dark-default theme, and data model stand as designed.
+
+### What changes
+
+- **Company logos** on every Globant-era entry (British Airways, LaLiga,
+  Oportun, LeaseLock, Millicom, Rockwell Automation), next to the
+  existing category dot — not replacing it.
+- **Project images** on entries that have one: a real screenshot of
+  `hace-tu-parrilla` and of `rodada` (both captured live from their
+  deployed GitHub Pages sites), and a schematic placeholder diagram for
+  Homelab (explicitly generic — real services are still an open backlog
+  item, so the diagram has no invented service names).
+- **Scroll-triggered reveal**: each entry animates in (fade + slight
+  slide, staggered across its title/body/media) as it enters the
+  viewport, via Motion's `whileInView`, instead of being statically
+  visible. This was deliberately avoided in the first pass as the most
+  common generic-AI-design tell; Lorenzo's explicit ask for "que se
+  vaya moviendo todo" overrides that default here.
+- **Parallax on images**: entries with an image get a subtle
+  scroll-linked parallax (the image translates slightly slower/faster
+  than the scroll, via `useScroll`+`useTransform` against each image's
+  own container) — Lorenzo's own addition on top of the reveal.
+
+### Approaches considered (structural mechanic)
+
+1. **Keep the vertical spine, add density/motion/images on top**
+   (chosen) — the spine, filter, and data model Lorenzo already approved
+   stay; this only changes what an entry looks like and how it
+   animates.
+2. Switch to a literal horizontal year-scrubber like santiabasolo.com —
+   rejected: re-opens the already-approved navigation mechanic for a
+   request that was about density and motion, not navigation.
+
+### Logo sourcing (decided after testing in-browser)
+
+Lorenzo approved Clearbit's Logo API, but it's dead (`logo.clearbit.com`
+no longer resolves — confirmed via direct request). Substituted:
+Google's favicon service (`https://www.google.com/s2/favicons?domain=…&sz=128`)
+for the 4 companies where it returns a real logo at decent resolution
+(British Airways, LaLiga, Oportun, LeaseLock, all confirmed visually);
+for the 2 where that service only has a 16×16 favicon blown up
+illegibly (Millicom, Rockwell Automation), used their Wikipedia infobox
+logos instead, saved as local files
+(`public/img/logos/millicom.png`, `public/img/logos/rockwell.png`).
+The four good ones stay hotlinked to Google's service rather than saved
+locally, trading a small amount of reliability for zero maintenance —
+acceptable for a personal-portfolio logo strip, not for anything
+load-bearing.
+
+### Open (still pending, unrelated to this addendum)
+
+- Instagram photos for the AI-portrait backlog item: Lorenzo offered his
+  Instagram profile; agreed instead that he'll share the actual photos
+  directly rather than have the agent browse a personal account.
+- One sentence from Lorenzo's feedback ("después yo puedo crear alguna
+  comunidad de última sobre ejemplos de lo que está hablando en eso")
+  wasn't understood and is still unclarified — flagged to him, not
+  acted on.
