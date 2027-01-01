@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
+import { PinnedSteps } from "@/components/chapters/PinnedSteps";
 import type { TimelineEntryData } from "@/components/timeline/timeline-types";
 
 const DOT_CLASS_BY_CATEGORY = {
@@ -11,10 +12,48 @@ const DOT_CLASS_BY_CATEGORY = {
 } as const;
 
 export function ProjectReel({ entries }: { entries: TimelineEntryData[] }) {
-  const [activeId, setActiveId] = useState(
-    () => entries.find((entry) => !entry.bullets.some((bullet) => bullet.startsWith("TODO")))?.id ?? entries[0]?.id,
+  const trackRef = useRef<HTMLDivElement>(null);
+  return (
+    <PinnedSteps trackRef={trackRef} stepCount={entries.length}>
+      {(pinnedStep) => <ReelBody entries={entries} trackRef={trackRef} pinnedStep={pinnedStep} />}
+    </PinnedSteps>
   );
-  const active = entries.find((entry) => entry.id === activeId);
+}
+
+function ReelBody({
+  entries,
+  trackRef,
+  pinnedStep,
+}: {
+  entries: TimelineEntryData[];
+  trackRef: RefObject<HTMLDivElement | null>;
+  pinnedStep: number;
+}) {
+  const [manualStep, setManualStep] = useState<number | null>(null);
+  const activeStep = manualStep ?? pinnedStep;
+  const active = entries[activeStep];
+
+  function scrollToStep(i: number) {
+    setManualStep(i);
+    const el = trackRef.current;
+    if (!el) return;
+    const stepPx = el.scrollHeight / entries.length;
+    window.scrollTo({ top: el.offsetTop + stepPx * i, behavior: "smooth" });
+  }
+
+  // Default to the first non-placeholder entry, not entries[0], on mount.
+  useEffect(() => {
+    const firstReal = entries.findIndex((entry) => !entry.bullets.some((bullet) => bullet.startsWith("TODO")));
+    if (firstReal > 0) scrollToStep(firstReal);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Once real scroll catches up to a clicked/hovered step, hand control back to it.
+  useEffect(() => {
+    if (manualStep !== null && pinnedStep === manualStep) {
+      setManualStep(null);
+    }
+  }, [pinnedStep, manualStep]);
 
   const imageRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -24,32 +63,28 @@ export function ProjectReel({ entries }: { entries: TimelineEntryData[] }) {
   const imageParallaxY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
 
   return (
-    <div className="flex flex-col gap-8 sm:flex-row">
+    <div className="flex h-full flex-col gap-8 sm:flex-row">
       <div className="flex gap-3 sm:flex-col">
-        {entries.map((entry) => (
+        {entries.map((entry, i) => (
           <button
             key={entry.id}
             type="button"
             data-testid={`reel-dot-${entry.id}`}
             aria-label={entry.title}
-            onMouseEnter={() => setActiveId(entry.id)}
-            onClick={() => setActiveId(entry.id)}
+            onMouseEnter={() => scrollToStep(i)}
+            onClick={() => scrollToStep(i)}
             className="flex h-11 w-11 shrink-0 items-center justify-center"
           >
             <span
               className={`h-3 w-3 rounded-full transition-transform ${DOT_CLASS_BY_CATEGORY[entry.category]} ${
-                entry.id === activeId ? "scale-150" : "opacity-50"
+                i === activeStep ? "scale-150" : "opacity-50"
               }`}
             />
           </button>
         ))}
       </div>
       {active && (
-        <div
-          ref={imageRef}
-          data-testid={`reel-panel-${active.id}`}
-          className="flex-1"
-        >
+        <div ref={imageRef} data-testid={`reel-panel-${active.id}`} className="flex-1">
           {active.imageSrc && (
             <div className="h-56 w-full overflow-hidden rounded">
               <motion.img

@@ -1,5 +1,5 @@
 import { render, screen, fireEvent } from "@testing-library/react";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { ProjectReel } from "./ProjectReel";
 import type { TimelineEntryData } from "@/components/timeline/timeline-types";
 
@@ -53,6 +53,15 @@ it("clips and scales the active image to make room for its scroll parallax offse
   const image = screen.getByAltText("Parrilla");
   expect(image).toHaveClass("scale-110");
   expect(image.parentElement).toHaveClass("overflow-hidden");
+});
+
+it("scrolls to a dot's step when clicked, even before any scroll has happened", () => {
+  const entries = [makeEntry({ id: "a" }), makeEntry({ id: "b" })];
+  const scrollToSpy = vi.fn();
+  window.scrollTo = scrollToSpy;
+  render(<ProjectReel entries={entries} />);
+  expect(() => fireEvent.click(screen.getByTestId("reel-dot-b"))).not.toThrow();
+  expect(scrollToSpy).toHaveBeenCalledWith(expect.objectContaining({ behavior: "smooth" }));
 });
 
 it("also switches on click (mobile equivalent)", () => {
