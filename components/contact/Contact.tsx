@@ -3,7 +3,7 @@ import { CV_PDF_PATH } from "@/data/assets";
 export function Contact() {
   return (
     <section className="border-t border-foreground/10 py-16">
-      <h2 className="text-2xl font-semibold">Contact</h2>
+      <h2 className="text-2xl font-semibold">Contact Me</h2>
       <p className="mt-2 text-muted">
         Open to interesting platform engineering challenges, DevOps consulting, and connecting
         with the community.
