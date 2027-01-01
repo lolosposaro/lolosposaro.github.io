@@ -16,3 +16,9 @@ it("links to LinkedIn as a separate, independently focusable target (not nested 
   expect(github.contains(linkedin)).toBe(false);
   expect(linkedin.contains(github)).toBe(false);
 });
+
+it("keeps the LinkedIn link visible when keyboard-focused, not only on mouse hover", () => {
+  render(<InfinityLoopDivider />);
+  const linkedin = screen.getByRole("link", { name: "LinkedIn" });
+  expect(linkedin).toHaveClass("focus-visible:opacity-100");
+});

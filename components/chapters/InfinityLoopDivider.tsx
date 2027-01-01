@@ -30,7 +30,7 @@ export function InfinityLoopDivider() {
         aria-label="LinkedIn"
         target="_blank"
         rel="noopener noreferrer"
-        className="absolute top-1/2 right-[20%] -translate-y-1/2 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="absolute top-1/2 right-[20%] -translate-y-1/2 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus-visible:opacity-100"
       >
         <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="var(--accent)">
           <path d="M19 0H5C2.24 0 0 2.24 0 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5V5c0-2.76-2.24-5-5-5ZM8 19H5v-9h3v9ZM6.5 8.72a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM20 19h-3v-4.5c0-1.07-.02-2.45-1.5-2.45s-1.73 1.17-1.73 2.38V19h-3v-9h2.88v1.23h.04c.4-.76 1.38-1.56 2.85-1.56 3.05 0 3.61 2.01 3.61 4.62V19Z" />

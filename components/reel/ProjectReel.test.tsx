@@ -64,6 +64,17 @@ it("scrolls to a dot's step when clicked, even before any scroll has happened", 
   expect(scrollToSpy).toHaveBeenCalledWith(expect.objectContaining({ behavior: "smooth" }));
 });
 
+it("previews a dot on hover without moving the page; only a click scrolls", () => {
+  const entries = [makeEntry({ id: "a" }), makeEntry({ id: "b" })];
+  const scrollToSpy = vi.fn();
+  window.scrollTo = scrollToSpy;
+  render(<ProjectReel entries={entries} />);
+  fireEvent.mouseEnter(screen.getByTestId("reel-dot-b"));
+  expect(scrollToSpy).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByTestId("reel-dot-b"));
+  expect(scrollToSpy).toHaveBeenCalled();
+});
+
 it("also switches on click (mobile equivalent)", () => {
   const entries = [
     makeEntry({ id: "a", title: "Parrilla", imageSrc: "/img/projects/parrilla.jpg" }),

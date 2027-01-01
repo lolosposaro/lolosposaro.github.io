@@ -52,3 +52,47 @@ it("closes the detail panel when its own chip is clicked again", () => {
   fireEvent.click(screen.getByTestId("chip-a"));
   expect(screen.queryByTestId("career-detail")).not.toBeInTheDocument();
 });
+
+it("shows the job title and date range on the chip, not just a bare tag list", () => {
+  const entries = [
+    makeEntry({ id: "a", title: "DevOps Engineer", dateStart: "2023-10", dateEnd: "present" }),
+  ];
+  render(<VoxelCareerChapter entries={entries} />);
+  expect(screen.getByTestId("chip-a")).toHaveTextContent("DevOps Engineer");
+  expect(screen.getByTestId("chip-a")).toHaveTextContent("2023-10");
+});
+
+it("shows the job title and date range again in the open detail panel", () => {
+  const entries = [
+    makeEntry({ id: "a", title: "DevOps Engineer", dateStart: "2023-10", dateEnd: "present" }),
+  ];
+  render(<VoxelCareerChapter entries={entries} />);
+  fireEvent.click(screen.getByTestId("chip-a"));
+  expect(screen.getByTestId("career-detail")).toHaveTextContent("DevOps Engineer");
+  expect(screen.getByTestId("career-detail")).toHaveTextContent("2023-10");
+});
+
+it("gives every chip a usable accessible name even without a logo, and marks expanded state", () => {
+  const entries = [makeEntry({ id: "a", title: "MIT Cloud & DevOps Certification", tags: ["Cloud", "DevOps"] })];
+  render(<VoxelCareerChapter entries={entries} />);
+  const chip = screen.getByRole("button", { name: "MIT Cloud & DevOps Certification" });
+  expect(chip).toHaveAttribute("aria-expanded", "false");
+  fireEvent.click(chip);
+  expect(chip).toHaveAttribute("aria-expanded", "true");
+});
+
+it("de-duplicates tags inherited from multiple children", () => {
+  const entries = [
+    makeEntry({
+      id: "oportun",
+      tags: [],
+      children: [
+        makeEntry({ id: "oportun-a", tags: ["Istio", "EKS"] }),
+        makeEntry({ id: "oportun-b", tags: ["EKS", "Helm"] }),
+      ],
+    }),
+  ];
+  render(<VoxelCareerChapter entries={entries} />);
+  const occurrences = screen.getByTestId("chip-oportun").textContent?.match(/EKS/g) ?? [];
+  expect(occurrences).toHaveLength(1);
+});

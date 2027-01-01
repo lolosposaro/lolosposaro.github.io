@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useMotionValueEvent } from "motion/react";
 import { PinnedSteps } from "@/components/chapters/PinnedSteps";
 import type { TimelineEntryData } from "@/components/timeline/timeline-types";
 
@@ -13,9 +13,21 @@ const DOT_CLASS_BY_CATEGORY = {
 
 export function ProjectReel({ entries }: { entries: TimelineEntryData[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
+  const [chapterProgress, setChapterProgress] = useState(0);
+
+  const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start start", "end end"] });
+  useMotionValueEvent(scrollYProgress, "change", setChapterProgress);
+
   return (
     <PinnedSteps trackRef={trackRef} stepCount={entries.length}>
-      {(pinnedStep) => <ReelBody entries={entries} trackRef={trackRef} pinnedStep={pinnedStep} />}
+      {(pinnedStep) => (
+        <ReelBody
+          entries={entries}
+          trackRef={trackRef}
+          pinnedStep={pinnedStep}
+          chapterProgress={chapterProgress}
+        />
+      )}
     </PinnedSteps>
   );
 }
@@ -24,10 +36,12 @@ function ReelBody({
   entries,
   trackRef,
   pinnedStep,
+  chapterProgress,
 }: {
   entries: TimelineEntryData[];
   trackRef: RefObject<HTMLDivElement | null>;
   pinnedStep: number;
+  chapterProgress: number;
 }) {
   // Defaults to the first non-placeholder entry, not entries[0] — set
   // directly, never via scrollToStep, so mounting never moves the
@@ -38,6 +52,10 @@ function ReelBody({
   });
   const activeStep = manualStep ?? pinnedStep;
   const active = entries[activeStep];
+
+  function previewStep(i: number) {
+    setManualStep(i);
+  }
 
   function scrollToStep(i: number) {
     setManualStep(i);
@@ -54,12 +72,11 @@ function ReelBody({
     }
   }, [pinnedStep, manualStep]);
 
-  const imageRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: active ? imageRef : undefined,
-    offset: ["start end", "start 0.6"],
-  });
-  const imageParallaxY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
+  // Continuous parallax tied to scroll position within the current step
+  // (the image itself sits in a sticky viewport, so it never moves
+  // through the page on its own — this drives the offset manually).
+  const withinStep = entries.length > 0 ? (chapterProgress * entries.length) % 1 : 0;
+  const imageParallaxY = `${-8 + withinStep * 16}%`;
 
   return (
     <div className="flex h-full flex-col gap-8 sm:flex-row">
@@ -70,7 +87,7 @@ function ReelBody({
             type="button"
             data-testid={`reel-dot-${entry.id}`}
             aria-label={entry.title}
-            onMouseEnter={() => scrollToStep(i)}
+            onMouseEnter={() => previewStep(i)}
             onClick={() => scrollToStep(i)}
             className="flex h-11 w-11 shrink-0 items-center justify-center"
           >
@@ -83,7 +100,7 @@ function ReelBody({
         ))}
       </div>
       {active && (
-        <div ref={imageRef} data-testid={`reel-panel-${active.id}`} className="flex-1">
+        <div data-testid={`reel-panel-${active.id}`} className="flex-1">
           {active.imageSrc && (
             <div className="h-56 w-full overflow-hidden rounded">
               <motion.img
