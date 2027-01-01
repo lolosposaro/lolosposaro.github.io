@@ -29,7 +29,13 @@ function ReelBody({
   trackRef: RefObject<HTMLDivElement | null>;
   pinnedStep: number;
 }) {
-  const [manualStep, setManualStep] = useState<number | null>(null);
+  // Defaults to the first non-placeholder entry, not entries[0] — set
+  // directly, never via scrollToStep, so mounting never moves the
+  // page's real scroll position.
+  const [manualStep, setManualStep] = useState<number | null>(() => {
+    const firstReal = entries.findIndex((entry) => !entry.bullets.some((bullet) => bullet.startsWith("TODO")));
+    return firstReal > 0 ? firstReal : null;
+  });
   const activeStep = manualStep ?? pinnedStep;
   const active = entries[activeStep];
 
@@ -40,13 +46,6 @@ function ReelBody({
     const stepPx = el.scrollHeight / entries.length;
     window.scrollTo({ top: el.offsetTop + stepPx * i, behavior: "smooth" });
   }
-
-  // Default to the first non-placeholder entry, not entries[0], on mount.
-  useEffect(() => {
-    const firstReal = entries.findIndex((entry) => !entry.bullets.some((bullet) => bullet.startsWith("TODO")));
-    if (firstReal > 0) scrollToStep(firstReal);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   // Once real scroll catches up to a clicked/hovered step, hand control back to it.
   useEffect(() => {
