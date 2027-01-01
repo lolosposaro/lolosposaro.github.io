@@ -1,6 +1,9 @@
-## WIP
+FROM node:20-alpine AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
 FROM nginx:1.21-alpine
-
-ENV APP_VERSION=1.0.1
-
-COPY . /usr/share/nginx/html
+COPY --from=build /app/out /usr/share/nginx/html
