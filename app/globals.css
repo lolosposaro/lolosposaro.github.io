@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #000000;
-  --foreground: #f2f2f0;
-  --muted: #8a8678;
-  --accent-globant: #49d9c9;
+  --background: #15120d;
+  --foreground: #f3efe8;
+  --muted: #9c9585;
+  --accent-globant: #2b6cb0;
   --accent-proyecto: #e2622b;
   --accent-homelab: #6b9b4f;
 }
 
 [data-theme="light"] {
-  --background: #ffffff;
-  --foreground: #14130f;
+  --background: #f3efe8;
+  --foreground: #1c1a17;
   --muted: #6b6658;
 }
 
