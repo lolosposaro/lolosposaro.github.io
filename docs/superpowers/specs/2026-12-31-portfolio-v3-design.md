@@ -296,3 +296,87 @@ load-bearing.
   comunidad de última sobre ejemplos de lo que está hablando en eso")
   wasn't understood and is still unclarified — flagged to him, not
   acted on.
+
+## Addendum (2027-01-02): kevjsx.in-style rebuild
+
+Lorenzo picked a concrete reference after rejecting two others: https://kevjsx.in/
+("Binit Design"). This amends the visual-richness addendum above — same spine/
+filter/data model, much more visual, much less default-visible text.
+
+### What changes
+
+- **Intro screen**: "Enter with sound / Enter without" pattern, no audio
+  implemented at all (the "without" path is the only path — the sound button
+  is present for the reference's affordance but is a no-op / not built).
+  Copy frames it as "this is my CV."
+- **Hero "tech" object** replacing kevjsx's mossy-crystal floating rock:
+  a floating technical object (server rack / terminal block / circuit
+  board — implementer's call, not a literal hard-hat-and-kubectl cliché)
+  that reacts subtly to scroll, same spot in the flow as the reference's.
+- **Voxel bust**: a voxelized 3D portrait of Lorenzo (small cube/particle
+  style, like kevjsx's, not photorealistic), built with Three.js from a
+  reference photo, rotating as the user scrolls through that chapter.
+  Reference photos (captured from Lorenzo's Google Photos, with his
+  photo-by-photo sign-off) live in the session's scratchpad, not the
+  repo, until a final one is confirmed and processed.
+- **Experience section redesign**: each Globant era shows its company logo
+  on one side and its tech stack on the other, revealed/swapped as that
+  era scrolls into focus (hover also triggers the same reveal). British
+  Airways renders as two adjacent entries (its two distinct stints)
+  rather than one, matching the CV's real structure. Dates render near
+  the logo/stack pairing, not as a separate timeline row.
+- **Project reel**: personal projects move out of the chronological
+  experience flow into their own section below it — one colored dot per
+  project; hovering a dot shows that project's screenshot + a short
+  description (not the reverse — dot first, content on hover, like
+  kevjsx's reel).
+- **Contact section renamed** "Contact Me" (was "Contact"), and must
+  show all four of: CV download, LinkedIn, email, GitHub (email and
+  GitHub were implicit before; now required explicitly).
+- **Palette**: "Forge" — cream (#f3efe8) light mode, warm near-black
+  (#15120d) dark mode, steel-blue/ember/PCB-green accents. Dark mode
+  replaces the old Terminal palette's cold pure black with the same
+  warm family as the cream light mode, rather than two unrelated
+  palettes bolted together.
+- **Mobile parity is explicit, not implied**: Lorenzo is testing only on
+  desktop right now and flagged that mobile must match — heavy
+  scroll-pinned/rotation effects (the voxel bust, the hero object) get a
+  deliberately simpler mobile treatment (still present, not hidden, but
+  without true scroll-jacking/pinning), decided per-component during
+  implementation and tested via the portfolio-visual-tester agent at a
+  true ~390px width, not assumed.
+
+### Approaches considered
+
+1. **Add these as enhancements on the existing compact-card timeline**
+   (rejected) — Lorenzo's feedback was explicitly that the card format
+   itself reads too plain/textual; swapping in a logo here and an image
+   there wouldn't close that gap.
+2. **Full kevjsx-style rebuild of the experience + projects sections**
+   (chosen) — logo/stack reveal per era, project reel separated out,
+   matches the reference's actual density and motion instead of
+   decorating the old structure.
+
+### Decided
+
+- Three.js (plus `@react-three/fiber` + `@react-three/drei` for React
+  ergonomics) is a new dependency — justified by: it's the only
+  reasonable way to build a rotating voxel bust, and Lorenzo already
+  uses Three.js in `rodada`, so it fits his own stated toolkit rather
+  than introducing something foreign.
+- No sound/audio system is implemented. The entry screen's sound toggle
+  is copied as a visual affordance only (matches the reference's UI);
+  picking "with sound" does the same as "without."
+- British Airways stays ONE timeline entry (Oct 2023–present per the
+  CV — there's no second real stint, and nothing invents one). What
+  Lorenzo's "poner 2 veces British" meant is pacing: its tech stack is
+  large enough that the logo↔stack reveal for this one era should
+  chunk across two reveal beats as you scroll/hover through it, not
+  dump the whole stack at once — same underlying data, more than one
+  reveal step.
+
+### Open (unchanged from the prior addendum)
+
+- Homelab real content, carpentry/welding projects, AWS course
+  confirmation, and now the final confirmed reference photo for the
+  voxel bust, remain backlog/pending-confirmation items.
