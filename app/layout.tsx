@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { DEFAULT_THEME, STORAGE_KEY } from "@/components/theme/theme-constants";
@@ -38,11 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${sans.variable} ${mono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Script
-          id="no-flash-theme"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: noFlashThemeScript }}
-        />
+        <script id="no-flash-theme" dangerouslySetInnerHTML={{ __html: noFlashThemeScript }} />
         <header>
           <ThemeToggle />
         </header>

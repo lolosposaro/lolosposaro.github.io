@@ -36,5 +36,5 @@
   <line class="line" x1="450" y1="235" x2="480" y2="145" />
   <line class="line" x1="450" y1="235" x2="480" y2="325" />
 
-  <text class="label" x="400" y="400" text-anchor="middle">placeholder — real services pending (docs/superpowers/backlog.md)</text>
+  <text class="label" x="400" y="400" text-anchor="middle">services to be confirmed</text>
 </svg>

@@ -1,7 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { motion, useScroll, useTransform, useMotionValueEvent } from "motion/react";
 import type { TimelineEntryData } from "@/components/timeline/timeline-types";
+
+const SCROLL_REVEAL_THRESHOLD = 0.5;
 
 function formatRange(dateStart: string, dateEnd: string) {
   if (dateStart === dateEnd) return dateStart;
@@ -17,14 +20,41 @@ export function ExperienceEntry({
   dimmed?: boolean;
   nested?: boolean;
 }) {
-  const [revealed, setRevealed] = useState(false);
+  const [interactionRevealed, setInteractionRevealed] = useState(false);
+  const [scrollRevealed, setScrollRevealed] = useState(false);
+  const revealed = interactionRevealed || scrollRevealed;
+
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.6"] });
+  const entranceOpacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const entranceY = useTransform(scrollYProgress, [0, 1], [24, 0]);
+  useMotionValueEvent(scrollYProgress, "change", (value) => {
+    setScrollRevealed(value >= SCROLL_REVEAL_THRESHOLD);
+  });
+
+  function toggleInteractionRevealed() {
+    setInteractionRevealed((r) => !r);
+  }
+
+  function handleKeyDown(event: React.KeyboardEvent) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      toggleInteractionRevealed();
+    }
+  }
 
   return (
-    <div
+    <motion.div
+      ref={ref}
+      style={{ opacity: entranceOpacity, y: entranceY }}
       data-testid={`experience-${entry.id}`}
-      onMouseEnter={() => setRevealed(true)}
-      onMouseLeave={() => setRevealed(false)}
-      onClick={() => setRevealed((r) => !r)}
+      role="button"
+      tabIndex={0}
+      aria-expanded={revealed}
+      onMouseEnter={() => setInteractionRevealed(true)}
+      onMouseLeave={() => setInteractionRevealed(false)}
+      onClick={toggleInteractionRevealed}
+      onKeyDown={handleKeyDown}
       className={`cursor-pointer border-t border-foreground/10 py-6 transition-opacity duration-300 ${
         dimmed ? "opacity-30" : ""
       } ${nested ? "ml-4 border-l pl-4" : ""}`}
@@ -42,6 +72,7 @@ export function ExperienceEntry({
           <p className="text-sm text-muted">{entry.context}</p>
         </div>
         <div
+          data-testid={`stack-${entry.id}`}
           style={{ opacity: revealed ? 1 : 0 }}
           className="flex w-full flex-wrap gap-1.5 font-mono text-xs text-muted transition-opacity duration-200 sm:w-56 sm:shrink-0 sm:justify-end"
         >
@@ -50,9 +81,16 @@ export function ExperienceEntry({
           ))}
         </div>
       </div>
+      {entry.bullets.length > 0 && (
+        <ul className="mt-4 space-y-1.5 text-sm">
+          {entry.bullets.map((bullet) => (
+            <li key={bullet}>{bullet}</li>
+          ))}
+        </ul>
+      )}
       {entry.children?.map((child) => (
         <ExperienceEntry key={child.id} entry={child} dimmed={dimmed} nested />
       ))}
-    </div>
+    </motion.div>
   );
 }
