@@ -1,6 +1,6 @@
 # lolosposaro.github.io
 
-Personal portfolio site for Lorenzo Sposaro — Senior DevOps & Platform Engineer. Deployed as a static site on GitHub Pages and self-hostable via Docker.
+Personal portfolio site for Lorenzo Sposaro — Senior DevOps Engineer, carpenter and qualified welder.
 
 Live at: **[lolosposaro.github.io](https://lolosposaro.github.io)**
 
@@ -8,89 +8,32 @@ Live at: **[lolosposaro.github.io](https://lolosposaro.github.io)**
 
 ## What it is
 
-A single-page portfolio with five sections:
+A single-page portfolio built around a vertical-scroll timeline mixing Globant career history with personal projects (homelab, rodada, hace-tu-parrilla) and a dark-default theme with a manual toggle.
 
-| Section | What's there |
-|---|---|
-| **Hero** | Name, rotating typed title, CV download, links |
-| **About** | Bio, animated stat counters (years, Helm charts, etc.) |
-| **Experience** | Timeline of roles at Globant across British Airways, LaLiga, Oportun, and others |
-| **Skills** | Categorised skill grid with Devicon icons (Cloud, K8s, IaC, CI/CD, Observability…) |
-| **Work** | Featured project cards: self-service-cli, multicluster-mesh, cdn-platform, helm-platform |
-| **Contact** | Email, LinkedIn, GitHub links |
+See `docs/superpowers/specs/2026-12-31-portfolio-v3-design.md` for the full design, and `CLAUDE.md` for how the codebase is organized and how content gets sourced.
 
----
+## Stack
 
-## How it works
-
-Everything is plain HTML, CSS, and vanilla JavaScript — no build step, no framework.
-
-**`index.html`** — the entire page. All sections live here.
-
-**`assets/css/styles.css`** — all styles (compiled from `assets/scss/`). Responsive layout via CSS custom properties and media queries.
-
-**`assets/js/main.js`** — four runtime behaviours:
-- **Mobile nav** — hamburger toggle with icon swap
-- **Active nav highlight** — `IntersectionObserver` marks the current section's nav link
-- **Scroll reveal** — `.reveal` elements fade/slide in with staggered `transitionDelay`
-- **Typed effect** — cycles through role titles (Senior DevOps Engineer → Platform Engineer → Cloud Architect → SRE) character by character
-- **Counter animation** — stat numbers count up with an ease-out curve when the stats block scrolls into view
-
-**`assets/public/`** — CV PDF served directly from the nav and hero CTA.
-
----
+Next.js (App Router, static export), React, TypeScript, Tailwind CSS v4, Motion, Vitest.
 
 ## Running locally
 
-### Option 1 — any static file server
-
 ```bash
-# Python
-python3 -m http.server 8080
-
-# Node (npx)
-npx serve .
+npm install
+npm run dev       # dev server at http://localhost:3000
+npm test          # Vitest
+npm run build     # static export to out/
 ```
 
-Then open `http://localhost:8080`.
-
-### Option 2 — Docker
+### Docker
 
 ```bash
 docker build -t portfolio .
 docker run -p 8080:80 portfolio
 ```
 
-The image is `nginx:alpine` serving the static files. Custom Nginx config lives in `config/nginx/nginx.conf`.
+Builds the Next app and serves the static export (`out/`) via `nginx:alpine`.
 
-### Option 3 — GitHub Pages
+## Deployment
 
-Push to the `main` branch. GitHub Pages serves `index.html` from the repo root automatically.
-
----
-
-## Project structure
-
-```
-.
-├── index.html              # Full single-page app
-├── Dockerfile              # nginx:alpine static server
-├── config/
-│   └── nginx/nginx.conf    # Nginx config for Docker
-├── terraform/
-│   └── k8s/                # Kubernetes manifests (WIP)
-└── assets/
-    ├── css/styles.css      # Compiled styles
-    ├── scss/               # Source styles
-    ├── js/main.js          # All interactivity
-    └── public/             # CV PDF and static assets
-```
-
----
-
-## Tech used
-
-- **Fonts**: Inter + JetBrains Mono (Google Fonts)
-- **Icons**: [Devicon](https://devicon.dev/) · [Boxicons](https://boxicons.com/)
-- **Hosting**: GitHub Pages
-- **Container**: nginx:alpine via Docker
+GitHub Pages serves `main`'s root via its legacy (Jekyll) build. `v3` is the active development branch; at cutover, `out/`'s contents replace `main`'s root, and nothing in the GitHub Pages configuration itself changes.

@@ -15,8 +15,22 @@ Steps:
 4. Open the served URL and check, at mobile (~390×844), tablet, and desktop widths:
    - No horizontal overflow or broken layout at any width.
    - The filter control ("todo" / Globant / Proyectos / Homelab) dims non-matching entries instead of removing them from the DOM.
-   - The timeline spine visually tracks scroll position.
+   - The timeline spine visually tracks scroll position (its computed `top` style must change as the page scrolls, not stay fixed).
    - The theme toggle switches dark/light and the choice survives a full page reload.
    - `read_console_messages` with `onlyErrors: true` returns nothing.
-5. Take a screenshot at each width.
+
+   **On this machine, `resize_window` cannot go below ~500–626px**, and screenshots are captured at a fixed resolution regardless of the requested resize — neither gives a true ~390px check. Use this fallback instead, with `javascript_tool`, to get a real 390px-wide rendering context that honors media queries and layout:
+
+   ```js
+   const f = document.createElement("iframe");
+   f.style.cssText = "width:390px;height:844px;border:1px solid red;position:fixed;top:0;left:0;z-index:99999;background:#fff";
+   f.src = location.href; // or the served URL if running from a blank tab
+   document.body.appendChild(f);
+   await new Promise(r => f.onload = r);
+   const doc = f.contentDocument;
+   ({ scrollWidth: doc.documentElement.scrollWidth, innerWidth: f.contentWindow.innerWidth })
+   ```
+
+   Then drive and inspect `f.contentWindow`/`doc` directly (click, scroll, `getComputedStyle`, `getBoundingClientRect`) the same way you would the page itself — `f.contentWindow.scrollTo(0, Y)` plus reading the spine element's computed `top` across several `Y` values is how you confirm it actually tracks scroll, not just that it renders once.
+5. Take a screenshot at each width (the real desktop/tablet widths via normal screenshots; mobile via the iframe technique above, screenshotting the tab — the iframe is visible on-page).
 6. Report any mismatch against the spec by section name, not just "looks wrong" — point at the exact spec line the page fails to meet.

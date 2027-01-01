@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { FilterControl } from "./FilterControl";
 import { TimelineEntry } from "./TimelineEntry";
 import { TimelineSpine } from "./TimelineSpine";
-import { useScrollProgress } from "./useScrollProgress";
 import { timelineEntries as defaultEntries } from "@/data/timeline";
 import type { TimelineCategory, TimelineEntryData } from "./timeline-types";
 
@@ -13,7 +12,6 @@ type Filter = TimelineCategory | "todo";
 export function Timeline({ entries = defaultEntries }: { entries?: TimelineEntryData[] }) {
   const [activeFilter, setActiveFilter] = useState<Filter>("todo");
   const containerRef = useRef<HTMLDivElement>(null);
-  const progress = useScrollProgress(containerRef);
 
   return (
     <section className="relative">
@@ -21,7 +19,7 @@ export function Timeline({ entries = defaultEntries }: { entries?: TimelineEntry
         <FilterControl active={activeFilter} onChange={setActiveFilter} />
       </div>
       <div ref={containerRef} className="relative pl-6 sm:pl-10">
-        <TimelineSpine progress={progress} />
+        <TimelineSpine containerRef={containerRef} />
         {entries.map((entry) => (
           <TimelineEntry
             key={entry.id}

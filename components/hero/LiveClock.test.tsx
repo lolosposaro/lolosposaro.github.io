@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { LiveClock } from "./LiveClock";
 
@@ -12,7 +12,9 @@ afterEach(() => {
 
 it("renders the current time in the given time zone and updates every minute", () => {
   render(<LiveClock timeZone="America/Montevideo" />);
-  expect(screen.getByText(/\d{2}:\d{2}/)).toBeInTheDocument();
-  vi.advanceTimersByTime(60_000);
-  expect(screen.getByText(/\d{2}:\d{2}/)).toBeInTheDocument();
+  expect(screen.getByText("07:00")).toBeInTheDocument();
+  act(() => {
+    vi.advanceTimersByTime(60_000);
+  });
+  expect(screen.getByText("07:01")).toBeInTheDocument();
 });
